@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fakhira Bano | Applied AI and Data Portfolio</title>
+<meta name="description" content="Portfolio of Fakhira Bano, Applied AI Solutions Development student at George Brown Polytechnic, with a background in full-stack development and data privacy research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<!--
+  BEFORE YOU PUBLISH: search this file for "REPLACE" and swap each one
+  for your real link or file name. Delete any row you don't have a document for.
+-->
+<style>
+  :root{
+    --ink:#1B2B45;        /* headings, nav, footer */
+    --text:#2E3A4B;       /* body copy */
+    --muted:#5B6676;      /* secondary text */
+    --glacier:#F2F5F7;    /* page background */
+    --paper:#FFFFFF;      /* raised surfaces */
+    --line:#D8DEE5;       /* rules */
+    --apricot:#D98C1F;    /* accent: route stops, link underlines */
+    --teal:#2B6468;       /* secondary accent: tags */
+    --measure:68ch;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:var(--glacier);color:var(--text);
+    font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:1.0625rem;line-height:1.6;
+  }
+  a{color:var(--ink);text-decoration-color:var(--apricot);text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--teal)}
+  :focus-visible{outline:3px solid var(--apricot);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:10}
+  .skip:focus{left:1rem}
+
+  /* Nav */
+  header.site{position:sticky;top:0;z-index:5;background:rgba(242,245,247,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+  .brand{font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0;padding:0}
+  nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+  nav a:hover{color:var(--ink)}
+
+  /* Hero */
+  .hero{padding:5rem 0 3.5rem}
+  .hero h1{font-size:clamp(2.75rem,7vw,5.25rem);line-height:1;letter-spacing:-.035em;color:var(--ink);margin:0 0 1.25rem;font-weight:800}
+  .hero .lede{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.45;max-width:36ch;color:var(--text);margin:0}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+  .btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;font-weight:600;text-decoration:none;font-size:1rem}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--teal);color:#fff}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--paper);color:var(--ink)}
+
+  /* Route: the one memorable element */
+  .route{margin-top:4rem;position:relative}
+  .route ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+  .route ol::before{content:"";position:absolute;left:9px;right:calc(25% - 9px);top:9px;height:3px;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 22px);
+    transform-origin:left;animation:draw 1.4s ease-out .2s both}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .route li{position:relative;padding-top:2.1rem;padding-right:1rem}
+  .route li::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--paper);border:4px solid var(--ink)}
+  .route li.now::before{background:var(--apricot);border-color:var(--apricot);box-shadow:0 0 0 6px rgba(217,140,31,.2)}
+  .route .place{display:block;font-weight:800;color:var(--ink);font-size:1.3rem;letter-spacing:-.01em}
+  .route .when{display:block;color:var(--muted);font-size:.95rem}
+  .route .what{display:block;margin-top:.35rem;font-size:.98rem;max-width:30ch}
+
+  /* Sections */
+  section.block{padding:4.5rem 0;border-top:1px solid var(--line)}
+  .block > .wrap > h2{font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.1;letter-spacing:-.025em;color:var(--ink);margin:0 0 .5rem;font-weight:800}
+  .intro{color:var(--muted);max-width:var(--measure);margin:0 0 2.5rem}
+  h3{color:var(--ink);font-size:1.25rem;line-height:1.3;margin:0 0 .35rem;letter-spacing:-.01em}
+  p{max-width:var(--measure)}
+
+  /* Profile */
+  .profile{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:3rem;align-items:start}
+  .profile p{margin:0 0 1rem}
+  .facts{background:var(--paper);border-left:4px solid var(--apricot);padding:1.5rem 1.5rem 1.25rem;border-radius:0 8px 8px 0}
+  .facts dl{margin:0}
+  .facts dt{font-weight:600;color:var(--ink);font-size:.95rem}
+  .facts dd{margin:0 0 1rem;color:var(--text)}
+  .facts dd:last-child{margin-bottom:0}
+
+  /* Resume */
+  .resume{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:3.5rem}
+  .jobs{list-style:none;margin:0;padding:0;border-left:3px solid var(--line)}
+  .jobs > li{position:relative;padding:0 0 2.25rem 1.75rem}
+  .jobs > li::before{content:"";position:absolute;left:-9px;top:.4rem;width:15px;height:15px;border-radius:50%;background:var(--glacier);border:3px solid var(--ink)}
+  .jobs > li:last-child{padding-bottom:0}
+  .org{color:var(--muted);margin:0 0 .6rem;font-size:.98rem}
+  .jobs ul{margin:0;padding-left:1.1rem}
+  .jobs ul li{margin-bottom:.35rem}
+  .skills h3{font-size:1.05rem;margin-top:1.5rem}
+  .skills h3:first-child{margin-top:0}
+  .tags{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+  .tags li{background:var(--paper);border:1px solid var(--line);color:var(--teal);font-weight:500;font-size:.9rem;padding:.2rem .6rem;border-radius:4px}
+  .download{margin-top:2.5rem}
+
+  /* Work samples */
+  .work{display:grid;gap:1.5rem}
+  .sample{background:var(--paper);border-radius:10px;padding:2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem;border:1px solid var(--line)}
+  .sample .meta{color:var(--muted);font-size:.95rem;margin:0}
+  .sample .tags{margin-top:1rem}
+  .sample dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.25rem}
+  .sample dt{font-weight:600;color:var(--ink)}
+  .sample dd{margin:0}
+  .sample .links{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:1.25rem;font-weight:600}
+
+  /* Education */
+  .edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-bottom:3.5rem}
+  .edu article{border-top:4px solid var(--ink);padding-top:1rem}
+  .edu article.current{border-top-color:var(--apricot)}
+  .edu .when{color:var(--muted);font-size:.95rem;margin:0 0 .5rem}
+  .edu p{margin:0 0 .5rem;font-size:.98rem}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .awards{list-style:none;margin:0;padding:0}
+  .awards li{padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .awards li:first-child{padding-top:0}
+  .awards strong{color:var(--ink);display:block}
+  .docs{width:100%;border-collapse:collapse;font-size:.98rem}
+  .docs th,.docs td{text-align:left;padding:.75rem .5rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .docs th{color:var(--ink);font-weight:600}
+  .docs td:last-child{white-space:nowrap}
+  .h3-gap{margin-bottom:1rem}
+
+  /* Contact / footer */
+  .contact{background:var(--ink);color:#E6ECF2;padding:4.5rem 0}
+  .contact h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.6rem);letter-spacing:-.025em;margin:0 0 .75rem;font-weight:800}
+  .contact p{color:#C9D3DE}
+  .contact ul{list-style:none;padding:0;margin:2rem 0 0;display:flex;flex-wrap:wrap;gap:1rem 2.5rem}
+  .contact a{color:#fff;font-weight:600;font-size:1.1rem}
+  .contact a:hover{color:#F5C77E}
+  .contact small{display:block;margin-top:3rem;color:#93A1B2}
+
+  @media (max-width:860px){
+    .profile,.resume,.sample,.two{grid-template-columns:1fr;gap:2rem}
+    .edu{grid-template-columns:1fr}
+    .hero{padding-top:3rem}
+    .route ol{grid-template-columns:1fr;gap:1.75rem}
+    .route ol::before{display:none}
+    .route li:not(:last-child)::after{content:"";position:absolute;left:9px;top:21px;bottom:-1.75rem;width:3px;
+      background:repeating-linear-gradient(180deg,var(--ink) 0 10px,transparent 10px 16px)}
+    .route li{padding:0 0 0 2.4rem}
+    .route li::before{top:2px}
+    nav ul{gap:.25rem .9rem}
+    header.site .wrap{flex-direction:column;align-items:flex-start;padding-top:.6rem;padding-bottom:.6rem}
+  }
+  @media print{header.site,.hero .actions,.route ol::before{display:none}section.block{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Fakhira Bano</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#work">Work samples</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>Fakhira Bano</h1>
+      <p class="lede">Software developer and data researcher, now training in applied AI at George Brown Polytechnic in Toronto.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#work">See my work</a>
+        <a class="btn btn-ghost" href="CV-FakhiraBano.pdf">Download resume (PDF)</a>
+      </div>
+
+      <div class="route" aria-label="Where I have studied and worked">
+        <ol>
+          <li>
+            <span class="place">Gilgit, Pakistan</span>
+            <span class="when">2011 to 2017</span>
+            <span class="what">BSc in Computer Science, then co-founded the region's first software house.</span>
+          </li>
+          <li>
+            <span class="place">Salzburg, Austria</span>
+            <span class="when">2017 to 2018</span>
+            <span class="what">Began a joint Erasmus Mundus MSc in IT and Management.</span>
+          </li>
+          <li>
+            <span class="place">Copenhagen, Denmark</span>
+            <span class="when">2018 to 2026</span>
+            <span class="what">Finished the MSc with a GDPR thesis, won a hackathon and worked as a full-stack developer.</span>
+          </li>
+          <li class="now">
+            <span class="place">Toronto, Canada</span>
+            <span class="when">2026 to now</span>
+            <span class="what">Diploma in Applied AI Solutions Development.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. PROFILE -->
+  <section class="block" id="profile">
+    <div class="wrap">
+      <h2>Profile</h2>
+      <p class="intro">Who I am and what I'm working towards.</p>
+      <div class="profile">
+        <div>
+          <p>I build software and work with data. I studied computer science in Gilgit, Pakistan, where I graduated with the highest CGPA in my class. I then co-founded uConnect Technologies, the first software house in Gilgit-Baltistan, where I trained university students and delivered web projects for local companies.</p>
+          <p>An Erasmus Mundus full scholarship took me to Denmark and Austria for a joint MSc in IT and Management. My thesis used Python and big-data methods to analyze device fingerprinting under the EU's GDPR. That work left me with a lasting interest in how data can be used responsibly. In Copenhagen I worked as a full-stack developer on a WebRTC remote-support product, refactoring the front end to React and managing servers and deployments.</p>
+          <p>I'm now studying Applied AI Solutions Development at George Brown Polytechnic. I combine my development experience with machine learning, data preparation and analytics. My goal is a role in data engineering, analytics or applied machine learning, where I can build reliable data pipelines and models that people can trust.</p>
+        </div>
+        <aside class="facts" aria-label="Quick facts">
+          <dl>
+            <dt>Studying</dt>
+            <dd>Applied AI Solutions Development, George Brown Polytechnic (2026 to 2027)</dd>
+            <dt>Looking for</dt>
+            <dd>Co-op, internship or junior roles in data engineering, analytics or machine learning</dd>
+            <dt>Strengths</dt>
+            <dd>Python data stack, full-stack web development, research methods, data privacy</dd>
+            <dt>Based in</dt>
+            <dd>Toronto, Ontario</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. RESUME / SKILLS -->
+  <section class="block" id="resume">
+    <div class="wrap">
+      <h2>Resume</h2>
+      <p class="intro">My work experience and technical skills. A full copy of my resume is available to download as a PDF.</p>
+      <div class="resume">
+        <div>
+          <h3 class="h3-gap">Experience</h3>
+          <ol class="jobs" reversed>
+            <li>
+              <h3>Full Stack Developer</h3>
+              <p class="org">BifrostConnect ApS, Copenhagen, Denmark. April 2021 to June 2022</p>
+              <ul>
+                <li>Improved the interface of a WebRTC remote-access application using JavaScript, MQTT and Tailwind CSS, and added Auth0 authentication.</li>
+                <li>Refactored a JavaScript single-page app to React.</li>
+                <li>Coordinated the agile team in ClickUp and managed deployments with Git and Ploi.io.</li>
+                <li>Managed production servers on DigitalOcean.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Student Developer</h3>
+              <p class="org">IT University of Copenhagen, Denmark. December 2018 to November 2019</p>
+              <ul>
+                <li>Built features for OETool to improve task management for staff, and built the Open Entrepreneurship CRM application.</li>
+                <li>Automated deployment with Git and DeployHQ (CI/CD), saving my manager about 90% of the time previously spent on releases.</li>
+                <li>Documented the codebase for future developers.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Co-Founder and Software Engineer</h3>
+              <p class="org">uConnect Technologies Pvt. Ltd, Gilgit, Pakistan. October 2015 to September 2017</p>
+              <ul>
+                <li>Co-founded the first software house in Gilgit-Baltistan and delivered software projects for local companies.</li>
+                <li>Recruited and trained university undergraduates. Built projects with PHP (Yii2), Bootstrap, JavaScript and jQuery.</li>
+                <li>Represented uConnect at sister company uExel for six months on an ERP application for a Dubai-based client.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="skills">
+          <h3>Data and AI</h3>
+          <ul class="tags">
+            <li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>Matplotlib</li><li>Seaborn</li><li>NLTK</li><li>SPSS</li>
+          </ul>
+          <h3>Databases</h3>
+          <ul class="tags">
+            <li>SQL Server</li><li>MongoDB</li><li>SQLite</li>
+          </ul>
+          <h3>Web development</h3>
+          <ul class="tags">
+            <li>JavaScript</li><li>React</li><li>PHP (Yii2)</li><li>CSS</li><li>Tailwind CSS</li><li>WebRTC</li><li>MQTT</li><li>Auth0</li>
+          </ul>
+          <h3>Tools and DevOps</h3>
+          <ul class="tags">
+            <li>Git</li><li>Bitbucket</li><li>CI/CD</li><li>DigitalOcean</li><li>Server management</li><li>ClickUp</li>
+          </ul>
+          <h3>Professional</h3>
+          <ul class="tags">
+            <li>Research and development</li><li>Project management</li><li>Team leadership</li><li>Training</li><li>Communication</li>
+          </ul>
+          <p class="download"><a class="btn btn-primary" href="REPLACE-resume.pdf">Download full resume (PDF)</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WORK SAMPLES -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <h2>Work samples</h2>
+      <p class="intro">Selected projects from my diploma, my master's research and industry work. You can find the code on <a href="https://github.com/fakhirabano">my GitHub</a>.</p>
+
+      <div class="work">
+        <article class="sample">
+          <div>
+            <h3>Flight Operations Analytics</h3>
+            <p class="meta">George Brown Polytechnic, 2026</p>
+            <ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Seaborn</li></ul>
+          </div>
+          <div>
+            <dl>
+              <dt>Goal</dt><dd>Understand flight delays, cancellations and reliability, and compare 2022 with 2023 performance.</dd>
+              <dt>What I did</dt><dd>Assessed data quality and prepared a clean flight dataset. Built dashboard visualizations and an executive scorecard showing year-over-year trends.</dd>
+              <dt>Outcome</dt><dd>A scorecard for decision-makers, with data governance recommendations covering data quality, accountability and reporting procedures.</dd>
+            </dl>
+            <p class="links"><a href="REPLACE-github-repo-link">View code on GitHub</a><a href="REPLACE-dashboard-or-report-link">See the dashboard</a></p>
+          </div>
+        </article>
+
+        <article class="sample">
+          <div>
+            <h3>Credit Risk Classification</h3>
+            <p class="meta">George Brown Polytechnic, 2026</p>
+            <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Machine learning</li></ul>
+          </div>
+          <div>
+            <dl>
+              <dt>Goal</dt><dd>Predict whether a borrower in the German Credit dataset is a good or bad credit risk.</dd>
+              <dt>What I did</dt><dd>Assessed data quality, preprocessed the data and selected the features most relevant to classification. Trained and compared several models and tuned their hyperparameters.</dd>
+              <dt>Outcome</dt><dd>A comparison of model performance that shows which approach classified credit risk best. <!-- REPLACE: add your best model and its score, e.g. "Random forest reached 0.XX F1." --></dd>
+            </dl>
+            <p class="links"><a href="REPLACE-github-repo-link">View code on GitHub</a></p>
+          </div>
+        </article>
+
+        <article class="sample">
+          <div>
+            <h3>GDPR and Device Fingerprinting</h3>
+            <p class="meta">Master's thesis, Aalborg University, 2020</p>
+            <ul class="tags"><li>Python</li><li>SQLite</li><li>Big data</li><li>Privacy</li></ul>
+          </div>
+          <div>
+            <dl>
+              <dt>Goal</dt><dd>Examine how device fingerprinting is used to identify people online, and how it measures up against the EU's General Data Protection Regulation.</dd>
+              <dt>What I did</dt><dd>Collected and analyzed large-scale data with Python and SQLite, and assessed the findings against GDPR requirements.</dd>
+              <dt>Outcome</dt><dd>A GDPR-based analysis of device fingerprinting in the EU. It is the basis of my interest in responsible, privacy-aware AI.</dd>
+            </dl>
+            <p class="links"><a href="REPLACE-thesis-link">Read the thesis</a></p>
+          </div>
+        </article>
+
+        <article class="sample">
+          <div>
+            <h3>BifrostConnect web app</h3>
+            <p class="meta">Industry work, Copenhagen, 2021 to 2022</p>
+            <ul class="tags"><li>React</li><li>WebRTC</li><li>MQTT</li><li>Auth0</li></ul>
+          </div>
+          <div>
+            <dl>
+              <dt>Goal</dt><dd>Modernize the interface of a remote-access product and make it easier to maintain.</dd>
+              <dt>What I did</dt><dd>Refactored the single-page app from plain JavaScript to React, improved the UI with Tailwind CSS, and added Auth0 sign-in.</dd>
+              <dt>Outcome</dt><dd>A maintainable React codebase with secure authentication, deployed through a Git-based pipeline.</dd>
+            </dl>
+            <p class="links"><a href="https://www.bifrostconnect.com">Visit BifrostConnect</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EDUCATION & ACKNOWLEDGEMENTS -->
+  <section class="block" id="education">
+    <div class="wrap">
+      <h2>Education and acknowledgements</h2>
+      <p class="intro">My degrees, awards, and supporting documents.</p>
+
+      <div class="edu">
+        <article class="current">
+          <h3>Diploma, Applied AI Solutions Development</h3>
+          <p class="when">George Brown Polytechnic, Toronto. September 2026 to August 2027 (in progress)</p>
+          <p>Machine learning, data preparation, analytics dashboards and data governance.</p>
+        </article>
+        <article>
+          <h3>Joint MSc in IT and Management</h3>
+          <p class="when">Aalborg University, Copenhagen, and Universität Salzburg, Austria. October 2017 to January 2020</p>
+          <p>Erasmus Mundus full scholarship. Courses included social science research methods, green ICT, interaction design and communication networks.</p>
+        </article>
+        <article>
+          <h3>BSc in Computer Science</h3>
+          <p class="when">Karakoram International University, Gilgit, Pakistan. January 2011 to July 2015</p>
+          <p>CGPA 3.7 out of 4.0, the highest in my class. Final project: a web application in PHP (Yii2).</p>
+        </article>
+      </div>
+
+      <div class="two">
+        <div>
+          <h3 class="h3-gap">Awards</h3>
+          <ul class="awards">
+            <li><strong>Erasmus Mundus full scholarship, 2017</strong>Awarded by the European Union for the joint MSc in IT and Management.</li>
+            <li><strong>Winner, Smart City Challenge 2018, Copenhagen</strong>A three-day hackathon to propose solutions to problems faced by Frederiksberg Municipality.</li>
+            <li><strong>Highest CGPA in class, 2015</strong>BSc in Computer Science, Karakoram International University.</li>
+            <li><strong>Best Performance awards, 2012 to 2013</strong>For community volunteering.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3-gap">Documents</h3>
+          <table class="docs">
+            <thead><tr><th scope="col">Document</th><th scope="col">Link</th></tr></thead>
+            <tbody>
+              <tr><td>BSc degree certificate</td><td><a href="REPLACE-bsc-degree.pdf">View PDF</a></td></tr>
+              <tr><td>BSc transcript (unofficial)</td><td><a href="REPLACE-bsc-transcript.pdf">View PDF</a></td></tr>
+              <tr><td>MSc degree certificate</td><td><a href="REPLACE-msc-degree.pdf">View PDF</a></td></tr>
+              <tr><td>MSc transcript (unofficial)</td><td><a href="REPLACE-msc-transcript.pdf">View PDF</a></td></tr>
+              <tr><td>George Brown unofficial transcript</td><td><a href="REPLACE-gbc-transcript.pdf">View PDF</a></td></tr>
+              <tr><td>Smart City Challenge certificate</td><td><a href="REPLACE-smart-city-certificate.pdf">View PDF</a></td></tr>
+              <tr><td>Letter of recommendation</td><td><a href="REPLACE-recommendation-letter.pdf">View PDF</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm open to co-op, internship and junior opportunities in data and AI. The best way to reach me is by email.</p>
+    <ul>
+      <li><a href="mailto:REPLACE-your-email@example.com">Email me</a></li>
+      <li><a href="https://www.linkedin.com/in/fakhirabano/">LinkedIn</a></li>
+      <li><a href="https://github.com/fakhirabano">GitHub</a></li>
+    </ul>
+    <small>&copy; 2026 Fakhira Bano. Toronto, Ontario.</small>
+  </div>
+</footer>
+</body>
+</html>
