@@ -124,6 +124,13 @@
   .awards li{padding:.9rem 0;border-bottom:1px solid var(--line)}
   .awards li:first-child{padding-top:0}
   .awards strong{color:var(--ink);display:block}
+  .photos{list-style:none;margin:.75rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;max-width:420px}
+  .photos a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .awards .photos li{padding:0;border:0}
+  .photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .2s ease}
+  @media (prefers-reduced-motion:reduce){.photos a:hover img{transform:none}}
+  .photos a:hover img{transform:scale(1.04)}
+  .photos-note{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
   .docs{width:100%;border-collapse:collapse;font-size:.98rem}
   .docs th,.docs td{text-align:left;padding:.75rem .5rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top}
   .docs th{color:var(--ink);font-weight:600}
@@ -181,7 +188,7 @@
       <p class="lede">Software developer and data researcher, now training in applied AI at George Brown Polytechnic in Toronto.</p>
       <div class="actions">
         <a class="btn btn-primary" href="#work">See my work</a>
-        <a class="btn btn-ghost" href="CV-FakhiraBano.pdf">Download resume (PDF)</a>
+        <a class="btn btn-ghost" href="files/CV-FakhiraBano.pdf" target="_blank" rel="noopener noreferrer">Download resume (PDF)</a>
       </div>
 
       <div class="route" aria-label="Where I have studied and worked">
@@ -299,7 +306,7 @@
           <ul class="tags">
             <li>Research and development</li><li>Project management</li><li>Team leadership</li><li>Training</li><li>Communication</li>
           </ul>
-          <p class="download"><a class="btn btn-primary" href="REPLACE-resume.pdf">Download full resume (PDF)</a></p>
+          <p class="download"><a class="btn btn-primary" href="files/CV-FakhiraBano.pdf" target="_blank" rel="noopener noreferrer">Download full resume (PDF)</a></p>
         </div>
       </div>
     </div>
@@ -314,17 +321,18 @@
       <div class="work">
         <article class="sample">
           <div>
-            <h3>Flight Operations Analytics</h3>
-            <p class="meta">George Brown Polytechnic, 2026</p>
-            <ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Seaborn</li></ul>
+            <h3>Flight Delay and Cancellation Analytics (2019 to 2023)</h3>
+            <p class="meta">Team project, George Brown Polytechnic, 2026</p>
+            <ul class="tags"><li>Python</li><li>pandas</li><li>Matplotlib</li><li>Plotly Dash</li><li>Data governance</li></ul>
           </div>
           <div>
             <dl>
-              <dt>Goal</dt><dd>Understand flight delays, cancellations and reliability, and compare 2022 with 2023 performance.</dd>
-              <dt>What I did</dt><dd>Assessed data quality and prepared a clean flight dataset. Built dashboard visualizations and an executive scorecard showing year-over-year trends.</dd>
-              <dt>Outcome</dt><dd>A scorecard for decision-makers, with data governance recommendations covering data quality, accountability and reporting procedures.</dd>
+              <dt>Goal</dt><dd>Monitor US airline reliability using a sample of 3 million flight records (2019 to 2023), and give managers and executives clear delay and cancellation KPIs.</dd>
+              <dt>What we did</dt><dd>Assessed data quality (missing values, duplicates, inconsistent codes) and cleaned the data with a dated change log. Normalized it into airline, airport and flight tables, built a six-chart operational dashboard, and built an interactive executive scorecard with year-over-year comparisons and what-if sliders for targets.</dd>
+              <dt>My contribution</dt><dd>Analyzed arrival-delay rates by airline and compared each airline with the all-airline average. I also reviewed and refined the team's Python code so all three stages share one set of KPI definitions.</dd>
+              <dt>Outcome</dt><dd>A reproducible pipeline from raw data to KPIs. One finding: in 2020 the "Security" cancellation code covered most cancellations, a data-quality issue linked to the pandemic that would otherwise have misled the analysis.</dd>
             </dl>
-            <p class="links"><a href="REPLACE-github-repo-link">View code on GitHub</a><a href="REPLACE-dashboard-or-report-link">See the dashboard</a></p>
+            <!-- <p class="links"><a href="REPLACE-github-repo-link">View code on GitHub</a><a href="files/flight-dashboard.pdf" target="_blank" rel="noopener">View the dashboard (PDF)</a></p> -->
           </div>
         </article>
 
@@ -340,7 +348,7 @@
               <dt>What I did</dt><dd>Assessed data quality, preprocessed the data and selected the features most relevant to classification. Trained and compared several models and tuned their hyperparameters.</dd>
               <dt>Outcome</dt><dd>A comparison of model performance that shows which approach classified credit risk best. <!-- REPLACE: add your best model and its score, e.g. "Random forest reached 0.XX F1." --></dd>
             </dl>
-            <p class="links"><a href="REPLACE-github-repo-link">View code on GitHub</a></p>
+            <!-- <p class="links"><a href="REPLACE-github-repo-link">View code on GitHub</a></p> -->
           </div>
         </article>
 
@@ -356,7 +364,7 @@
               <dt>What I did</dt><dd>Collected and analyzed large-scale data with Python and SQLite, and assessed the findings against GDPR requirements.</dd>
               <dt>Outcome</dt><dd>A GDPR-based analysis of device fingerprinting in the EU. It is the basis of my interest in responsible, privacy-aware AI.</dd>
             </dl>
-            <p class="links"><a href="REPLACE-thesis-link">Read the thesis</a></p>
+            <p class="links"><a href="https://projekter.aau.dk/device-fingerprinting-by-news-media-websites-in-eu-an-analysis-of-data-taken-in-3-different-point-of-97ff62de.html">Read the thesis</a></p>
           </div>
         </article>
 
@@ -408,23 +416,29 @@
           <h3 class="h3-gap">Awards</h3>
           <ul class="awards">
             <li><strong>Erasmus Mundus full scholarship, 2017</strong>Awarded by the European Union for the joint MSc in IT and Management.</li>
-            <li><strong>Winner, Smart City Challenge 2018, Copenhagen</strong>A three-day hackathon to propose solutions to problems faced by Frederiksberg Municipality.</li>
+            <li><strong>Winner, Smart City Challenge 2018, Copenhagen</strong>A three-day hackathon to propose solutions to problems faced by Frederiksberg Municipality.
+              <ul class="photos" aria-label="Photos from the award ceremony">
+                <li><a href="images/smart-city-team.jpg" target="_blank" rel="noopener"><img src="images/smart-city-team-thumb.jpg" alt="The winning team holding their Frederiksberg Smart City Challenge 2018 winner certificates" loading="lazy" width="480" height="360"></a></li>
+                <li><a href="images/smart-city-stage.jpg" target="_blank" rel="noopener"><img src="images/smart-city-stage-thumb.jpg" alt="The winning team on stage during the award announcement" loading="lazy" width="480" height="360"></a></li>
+                <li><a href="images/smart-city-group.jpg" target="_blank" rel="noopener"><img src="images/smart-city-group-thumb.jpg" alt="Participants and organizers of the challenge in a group photo" loading="lazy" width="480" height="360"></a></li>
+              </ul>
+              <p class="photos-note">Select a photo to see it full size.</p>
+            </li>
             <li><strong>Highest CGPA in class, 2015</strong>BSc in Computer Science, Karakoram International University.</li>
             <li><strong>Best Performance awards, 2012 to 2013</strong>For community volunteering.</li>
           </ul>
         </div>
         <div>
           <h3 class="h3-gap">Documents</h3>
+          <p>Copies of these documents are available on request. To ask for them, <a href="#contact">get in touch</a>.</p>
           <table class="docs">
-            <thead><tr><th scope="col">Document</th><th scope="col">Link</th></tr></thead>
+            <thead><tr><th scope="col">Document</th><th scope="col">Availability</th></tr></thead>
             <tbody>
-              <tr><td>BSc degree certificate</td><td><a href="REPLACE-bsc-degree.pdf">View PDF</a></td></tr>
-              <tr><td>BSc transcript (unofficial)</td><td><a href="REPLACE-bsc-transcript.pdf">View PDF</a></td></tr>
-              <tr><td>MSc degree certificate</td><td><a href="REPLACE-msc-degree.pdf">View PDF</a></td></tr>
-              <tr><td>MSc transcript (unofficial)</td><td><a href="REPLACE-msc-transcript.pdf">View PDF</a></td></tr>
-              <tr><td>George Brown unofficial transcript</td><td><a href="REPLACE-gbc-transcript.pdf">View PDF</a></td></tr>
-              <tr><td>Smart City Challenge certificate</td><td><a href="REPLACE-smart-city-certificate.pdf">View PDF</a></td></tr>
-              <tr><td>Letter of recommendation</td><td><a href="REPLACE-recommendation-letter.pdf">View PDF</a></td></tr>
+              <tr><td>BSc degree certificate and transcript</td><td>On request</td></tr>
+              <tr><td>MSc degree certificate and transcript</td><td>On request</td></tr>
+              <tr><td>George Brown Polytechnic transcript</td><td>On request</td></tr>
+              <tr><td>Smart City Challenge winner certificate</td><td>On request</td></tr>
+              <tr><td>Letter of recommendation</td><td>On request</td></tr>
             </tbody>
           </table>
         </div>
@@ -439,7 +453,7 @@
     <h2>Contact</h2>
     <p>I'm open to co-op, internship and junior opportunities in data and AI. The best way to reach me is by email.</p>
     <ul>
-      <li><a href="mailto:REPLACE-your-email@example.com">Email me</a></li>
+      <li><a href="mailto:fakhira.bano@georgebrown.ca">Email me</a></li>
       <li><a href="https://www.linkedin.com/in/fakhirabano/">LinkedIn</a></li>
       <li><a href="https://github.com/fakhirabano">GitHub</a></li>
     </ul>
